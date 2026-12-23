@@ -49,4 +49,32 @@ public class DoctorEntity {
         this.fee = fee;
         this.verified = false;
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public UserEntity getUser() {
+        return user;
+    }
+
+    public DepartmentEntity getDepartment() {
+        return department;
+    }
+
+    public String getQualification() {
+        return qualification;
+    }
+
+    public BigDecimal getFee() {
+        return fee;
+    }
+
+    public boolean isVerified() {
+        return verified;
+    }
+
+    public void verify() {
+        this.verified = true;
+    }
 }

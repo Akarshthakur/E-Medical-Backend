@@ -1,5 +1,8 @@
 server:
   port: 8080
+  tomcat:
+    # Read a too-large upload to the end, so the browser gets our 400 and not a broken connection
+    max-swallow-size: 25MB
 
 spring:
   application:
@@ -18,6 +21,24 @@ spring:
           time_zone: UTC
   flyway:
     enabled: true
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${MAIL_SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
 
 emedical:
   jwt:
@@ -25,3 +46,15 @@ emedical:
     expiration: 30m
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  # The first admin account. It is created at startup when both values are set.
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  # Off: no bills are made and patients see no prices
+  payment:
+    enabled: ${PAYMENT_ENABLED:false}
+  storage:
+    dir: ${UPLOAD_DIR:uploads}
+  reminders:
+    interval: PT5M
+    from: ${MAIL_FROM:no-reply@localhost}

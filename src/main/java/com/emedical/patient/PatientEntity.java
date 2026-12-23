@@ -49,4 +49,32 @@ public class PatientEntity {
         this.gender = gender;
         this.bloodGroup = bloodGroup;
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getUhid() {
+        return uhid;
+    }
+
+    public UserEntity getUser() {
+        return user;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public String getBloodGroup() {
+        return bloodGroup;
+    }
+
+    public String getEmergencyContact() {
+        return emergencyContact;
+    }
 }

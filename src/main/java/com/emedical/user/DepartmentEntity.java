@@ -21,6 +21,10 @@ public class DepartmentEntity {
     protected DepartmentEntity() {
     }
 
+    public DepartmentEntity(String name) {
+        this.name = name;
+    }
+
     public Long getId() {
         return id;
     }

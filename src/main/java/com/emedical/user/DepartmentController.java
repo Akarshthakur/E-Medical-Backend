@@ -1,6 +1,7 @@
 package com.emedical.user;
 
 import java.util.List;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,7 +18,7 @@ public class DepartmentController {
 
     @GetMapping
     public List<DepartmentDto> list() {
-        return departmentRepository.findAll()
+        return departmentRepository.findAll(Sort.by("id"))
                 .stream()
                 .map(department -> new DepartmentDto(department.getId(), department.getName()))
                 .toList();

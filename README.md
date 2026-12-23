@@ -1,17 +1,37 @@
 # E-Medical backend
 
-Spring Boot REST API foundation for the E-Medical frontend. This first increment
-implements registration/login with JWT, role-based authorization, and department
-discovery. The PostgreSQL migration establishes the initial domain schema; the
-remaining feature APIs are not implemented yet.
+Spring Boot REST API for the Medora / E-Medical website. It implements every API
+the frontend calls, plus the prescription PDF and staff accounts.
+
+## Quick start (nothing to install except Java 21+)
+
+```powershell
+.\mvnw.cmd spring-boot:test-run
+```
+
+This starts the API on `http://localhost:8080` with its own PostgreSQL and the
+made-up demo people. The first start downloads the libraries. Data stays in the
+`.devdb` folder; stop the server and delete that folder to start again.
+
+| Role | Email (password for all: demo1234) |
+| --- | --- |
+| Patient | patient@demo.in |
+| Doctor | doctor@demo.in |
+| Lab staff | lab@demo.in |
+| Pharmacist | pharmacy@demo.in |
+| Admin | admin@demo.in |
+
+To connect the website, copy `.env.example` to `.env.local` in the frontend, set
+`NEXT_PUBLIC_API_MODE=real`, and restart `npm run dev`.
+
+Run the tests with `.\mvnw.cmd test`. They also start their own PostgreSQL.
 
 ## Requirements
 
 - Java 21 or newer
-- Maven 3.9+
-- PostgreSQL 15+
+- PostgreSQL 15+ (only for a real installation, not for the quick start)
 
-## Run locally
+## Run with your own PostgreSQL
 
 Create a PostgreSQL database and user (or adapt the connection settings below):
 
@@ -21,11 +41,15 @@ CREATE DATABASE emedical OWNER emedical;
 ```
 
 In PowerShell, set the JWT secret to a random value of at least 32 bytes, then
-start the API:
+start the API. `ADMIN_EMAIL` and `ADMIN_PASSWORD` create the first admin:
 
 ```powershell
-$env:JWT_SECRET = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
-mvn spring-boot:run
+$env:ADMIN_EMAIL = "you@example.com"
+$env:ADMIN_PASSWORD = "choose-a-strong-one"
+$bytes = New-Object byte[] 48
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+.\mvnw.cmd spring-boot:run
 ```
 
 The API listens on `http://localhost:8080`; Flyway applies the schema on startup.
@@ -41,23 +65,33 @@ The frontend can connect using its existing `.env.example` values with
 | `DB_PASSWORD` | `emedical_dev` | Local development password; replace outside local development |
 | `JWT_SECRET` | none | Required signing secret, at least 32 bytes |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated frontend origins |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | none | First admin account, created at startup if it does not exist |
+| `PAYMENT_ENABLED` | `false` | Off: no bills are made and patients see no prices |
+| `UPLOAD_DIR` | `uploads` | Folder for reports. Keep it outside any public folder |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` | none | Mail server for reminders. Without `MAIL_HOST` reminders wait and are not sent |
 
 Do not use the documented local database credentials or a development JWT secret
 in a deployed environment. Configure secrets through the deployment platform.
 
-## Implemented endpoints
+## APIs
 
-- `POST /api/v1/auth/register` — create a patient or unverified doctor account
-- `POST /api/v1/auth/login` — authenticate and return a 30-minute JWT
-- `GET /api/v1/departments` — public list used by registration
+The full list, with the role each one needs, is in
+`src/test/java/com/emedical/AdminAndAccessTest.java`. A test fails if an API is
+missing from that list or lets in the wrong role. Not in the frontend yet:
 
-Protected API errors use `{ "code": "...", "message": "...", "details": null }`.
+- `GET /api/v1/prescriptions/{id}/pdf`: prescription as a PDF. Hindi text cannot be
+  drawn, so it answers 422 and the user should use the print button.
+- `GET /api/v1/admin/staff` and `POST /api/v1/admin/staff`: list and create lab,
+  pharmacist and admin accounts, for example
+  `{"fullName":"Lab Desk","email":"lab@example.com","password":"...","role":"LAB"}`.
 
-## Current milestone
+Errors use `{ "code": "...", "message": "...", "details": null }`.
 
-Authentication and persistence are the foundation for the domain APIs described
-in `LLD_E-Medical_System.pdf` and the frontend contract in
-`E-Medical-Frontend/e-medical-frontend/README.md`. Appointment booking,
-patient records, prescriptions, lab, pharmacy, billing, and admin APIs remain
-follow-up implementation work. The app deliberately does not seed demo
-credentials or patient data into the real database.
+## Good to know
+
+- Medicine and blood stock start at 0. The pharmacist and the admin enter the real numbers.
+- Vital limits and symptom words are examples. A qualified doctor must review them before real use.
+- The `demo` profile creates accounts with a public password. Never use it on a real server.
+- Back up the database AND the upload folder every day, for example with Windows Task Scheduler:
+  `pg_dump -U emedical -F c -f medora.dump emedical`
+- Not built: ward beds (FR-24) and the machine learning symptom checker (FR-18), both "Could".

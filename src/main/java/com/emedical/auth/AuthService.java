@@ -1,6 +1,7 @@
 package com.emedical.auth;
 
 import com.emedical.common.ApiException;
+import com.emedical.common.Checks;
 import com.emedical.doctor.DoctorEntity;
 import com.emedical.doctor.DoctorRepository;
 import com.emedical.patient.PatientEntity;
@@ -51,6 +52,7 @@ public class AuthService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "BAD_REQUEST",
                     "Only patient and doctor accounts can be registered.");
         }
+        Checks.password(request.password());
         String email = request.email().trim().toLowerCase(Locale.ROOT);
         if (userRepository.existsByEmail(email)) {
             throw new ApiException(HttpStatus.CONFLICT, "EMAIL_USED",
