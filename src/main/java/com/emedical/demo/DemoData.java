@@ -27,11 +27,16 @@ import com.emedical.record.VitalRepository;
 import com.emedical.record.VitalType;
 import com.emedical.user.DepartmentEntity;
 import com.emedical.user.DepartmentRepository;
+import com.emedical.ward.AdmissionEntity;
+import com.emedical.ward.AdmissionRepository;
+import com.emedical.ward.BedEntity;
+import com.emedical.ward.BedRepository;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.boot.ApplicationArguments;
@@ -65,14 +70,16 @@ public class DemoData implements ApplicationRunner {
     private final MedicineRepository medicines;
     private final BloodStockRepository blood;
     private final VitalRepository vitals;
+    private final BedRepository beds;
+    private final AdmissionRepository admissions;
     private final HospitalTime time;
     private final String passwordHash;
 
     public DemoData(UserRepository users, DoctorRepository doctors, PatientRepository patients,
             PatientAllergyRepository allergies, DepartmentRepository departments, DoctorSlotRepository slots,
             SlotService slotService, AppointmentRepository appointments, PrescriptionRepository prescriptions,
-            MedicineRepository medicines, BloodStockRepository blood, VitalRepository vitals, HospitalTime time,
-            PasswordEncoder passwordEncoder) {
+            MedicineRepository medicines, BloodStockRepository blood, VitalRepository vitals, BedRepository beds,
+            AdmissionRepository admissions, HospitalTime time, PasswordEncoder passwordEncoder) {
         this.users = users;
         this.doctors = doctors;
         this.patients = patients;
@@ -85,6 +92,8 @@ public class DemoData implements ApplicationRunner {
         this.medicines = medicines;
         this.blood = blood;
         this.vitals = vitals;
+        this.beds = beds;
+        this.admissions = admissions;
         this.time = time;
         this.passwordHash = passwordEncoder.encode("demo1234");
     }
@@ -94,6 +103,9 @@ public class DemoData implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         if (!users.existsByEmail("doctor@demo.in")) {
             seed();
+        }
+        if (beds.count() == 0) {
+            wards();
         }
         addUpcomingSlots();
     }
@@ -164,6 +176,25 @@ public class DemoData implements ApplicationRunner {
         for (BloodStockEntity row : blood.findAll()) {
             row.update(bags.getOrDefault(row.getBloodGroup(), 0), time.now());
         }
+    }
+
+    private void wards() {
+        Map<String, Integer> sizes = new LinkedHashMap<>();
+        sizes.put("General ward", 6);
+        sizes.put("Children's ward", 3);
+        sizes.put("ICU", 2);
+        sizes.forEach((ward, size) -> {
+            for (int i = 1; i <= size; i++) {
+                beds.save(new BedEntity(ward, "" + i));
+            }
+        });
+        PatientEntity mohan = users.findByEmail("p2@demo.in")
+                .flatMap(user -> patients.findByUserId(user.getId())).orElseThrow();
+        DoctorEntity doctor = doctors.findAllByOrderById().stream()
+                .filter(row -> row.getUser().getEmail().equals("doctor@demo.in")).findFirst().orElseThrow();
+        admissions.save(new AdmissionEntity(beds.findAllByOrderByWardAscIdAsc().stream()
+                .filter(bed -> bed.getWard().equals("General ward")).findFirst().orElseThrow(), mohan, doctor,
+                "Chest infection, needs watching", time.now()));
     }
 
     /** Keeps the next 7 days bookable for the sample doctors. */

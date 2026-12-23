@@ -90,6 +90,10 @@ missing from that list or lets in the wrong role. More than the first version of
   pharmacist and admin accounts, for example
   `{"fullName":"Lab Desk","email":"lab@example.com","password":"...","role":"LAB"}`.
 
+- Ward beds: `/api/v1/admin/beds` lists and adds beds, `/api/v1/admin/admissions` admits a patient
+  and `/api/v1/admin/admissions/{id}/discharge` ends the stay. Two unique indexes in the database
+  stop two patients in one bed and one patient in two beds.
+
 Errors use `{ "code": "...", "message": "...", "details": null }`.
 
 ## Good to know
@@ -99,4 +103,5 @@ Errors use `{ "code": "...", "message": "...", "details": null }`.
 - The `demo` profile creates accounts with a public password. Never use it on a real server.
 - Back up the database AND the upload folder every day, for example with Windows Task Scheduler:
   `pg_dump -U emedical -F c -f medora.dump emedical`
-- Not built: ward beds (FR-24) and the machine learning symptom checker (FR-18), both "Could".
+- Beds start empty too. The admin adds the real wards and beds.
+- Not built: the machine learning symptom checker (FR-18), a "Could".

@@ -68,6 +68,13 @@ class AdminAndAccessTest extends IntegrationTest {
             POST /account/password PATIENT,DOCTOR,LAB,PHARMACIST,ADMIN
             PATCH /admin/users/{id}/enabled ADMIN
             POST /admin/users/{id}/password ADMIN
+            GET /admin/beds ADMIN
+            POST /admin/beds ADMIN
+            PATCH /admin/beds/{id}/in-service ADMIN
+            GET /admin/patients ADMIN
+            GET /admin/admissions/discharged ADMIN
+            POST /admin/admissions ADMIN
+            POST /admin/admissions/{id}/discharge ADMIN
             GET /admin/staff ADMIN
             POST /admin/staff ADMIN
             """;
