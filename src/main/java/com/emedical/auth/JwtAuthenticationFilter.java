@@ -1,6 +1,7 @@
 package com.emedical.auth;
 
 import com.emedical.common.ApiError;
+import com.emedical.common.ApiException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -22,10 +23,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final ObjectMapper objectMapper;
+    private final UserRepository users;
 
-    public JwtAuthenticationFilter(JwtService jwtService, ObjectMapper objectMapper) {
+    public JwtAuthenticationFilter(JwtService jwtService, ObjectMapper objectMapper, UserRepository users) {
         this.jwtService = jwtService;
         this.objectMapper = objectMapper;
+        this.users = users;
     }
 
     @Override
@@ -36,13 +39,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (header != null && header.startsWith("Bearer ")) {
             try {
-                UserIdentity identity = jwtService.readIdentity(header.substring(7));
+                UserIdentity identity = identify(header.substring(7));
                 var authentication = new UsernamePasswordAuthenticationToken(
                         identity,
                         null,
                         List.of(new SimpleGrantedAuthority("ROLE_" + identity.role().name())));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
-            } catch (RuntimeException exception) {
+            } catch (ApiException exception) {
                 SecurityContextHolder.clearContext();
                 response.setStatus(HttpStatus.UNAUTHORIZED.value());
                 response.setContentType(MediaType.APPLICATION_JSON_VALUE);
@@ -52,5 +55,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
         filterChain.doFilter(request, response);
+    }
+
+    /** Asks the database every time, so a disabled account or an old password stops working at once. */
+    private UserIdentity identify(String token) {
+        JwtService.TokenData data = jwtService.read(token);
+        return users.findById(data.userId())
+                .filter(user -> user.isEnabled() && user.getTokenVersion() == data.version())
+                .map(user -> new UserIdentity(user.getId(), user.getRole()))
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "LOGIN_NEEDED", "Log in first."));
     }
 }

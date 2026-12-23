@@ -36,6 +36,9 @@ public class UserEntity {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    @Column(name = "token_version", nullable = false)
+    private int tokenVersion;
+
     protected UserEntity() {
     }
 
@@ -73,5 +76,19 @@ public class UserEntity {
 
     public boolean isEnabled() {
         return enabled;
+    }
+
+    public int getTokenVersion() {
+        return tokenVersion;
+    }
+
+    public void changePassword(String passwordHash) {
+        this.passwordHash = passwordHash;
+        this.tokenVersion++;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+        this.tokenVersion++;
     }
 }

@@ -19,7 +19,7 @@ public interface DoctorRepository extends JpaRepository<DoctorEntity, Long> {
 
     @Query("""
             select d from DoctorEntity d join fetch d.user u join fetch d.department dep
-            where d.verified = true
+            where d.verified = true and u.enabled = true
               and dep.id = coalesce(:departmentId, dep.id)
               and d.fee <= coalesce(:maxFee, d.fee)
               and locate(lower(:name), lower(u.fullName)) > 0

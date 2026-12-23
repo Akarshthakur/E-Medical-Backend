@@ -17,6 +17,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class JwtService {
 
+    public record TokenData(Long userId, int version) {
+    }
+
     private final SecretKey key;
     private final Duration expiration;
 
@@ -37,16 +40,22 @@ public class JwtService {
                 .claim("uid", user.getId())
                 .claim("name", user.getFullName())
                 .claim("role", user.getRole().name())
+                .claim("ver", user.getTokenVersion())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plus(expiration)))
                 .signWith(key)
                 .compact();
     }
 
-    public UserIdentity readIdentity(String token) {
+    public TokenData read(String token) {
         try {
             Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
-            return new UserIdentity(claims.get("uid", Long.class), Role.valueOf(claims.get("role", String.class)));
+            Long userId = claims.get("uid", Long.class);
+            Integer version = claims.get("ver", Integer.class);
+            if (userId == null || version == null) { // a token from before this check existed
+                throw new IllegalArgumentException("Incomplete token");
+            }
+            return new TokenData(userId, version);
         } catch (JwtException | IllegalArgumentException exception) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "LOGIN_NEEDED", "Log in first.");
         }

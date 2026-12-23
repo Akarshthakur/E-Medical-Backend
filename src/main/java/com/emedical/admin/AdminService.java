@@ -35,16 +35,17 @@ public class AdminService {
             List<MedicineView> lowStock, List<DepartmentCount> byDepartment) {
     }
 
-    public record AdminDoctorView(Long id, String fullName, String email, String qualification, BigDecimal fee,
-            boolean verified, Long departmentId, String department) {
+    public record AdminDoctorView(Long id, Long userId, String fullName, String email, String qualification,
+            BigDecimal fee, boolean verified, boolean enabled, Long departmentId, String department) {
     }
 
     public record StaffRequest(String fullName, String email, String phone, String password, Role role) {
     }
 
-    public record StaffView(Long id, String fullName, String email, Role role) {
+    public record StaffView(Long id, String fullName, String email, Role role, boolean enabled) {
         static StaffView of(UserEntity user) {
-            return new StaffView(user.getId(), user.getFullName(), user.getEmail(), user.getRole());
+            return new StaffView(user.getId(), user.getFullName(), user.getEmail(), user.getRole(),
+                    user.isEnabled());
         }
     }
 
@@ -135,8 +136,9 @@ public class AdminService {
     }
 
     private static AdminDoctorView view(DoctorEntity doctor) {
-        return new AdminDoctorView(doctor.getId(), doctor.getUser().getFullName(), doctor.getUser().getEmail(),
-                doctor.getQualification(), doctor.getFee(), doctor.isVerified(), doctor.getDepartment().getId(),
+        return new AdminDoctorView(doctor.getId(), doctor.getUser().getId(), doctor.getUser().getFullName(), doctor.getUser().getEmail(),
+                doctor.getQualification(), doctor.getFee(), doctor.isVerified(), doctor.getUser().isEnabled(),
+                doctor.getDepartment().getId(),
                 doctor.getDepartment().getName());
     }
 }

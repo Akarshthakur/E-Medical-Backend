@@ -19,7 +19,7 @@ public interface DoctorSlotRepository extends JpaRepository<DoctorSlotEntity, Lo
 
     @Query("""
             select s from DoctorSlotEntity s
-            where s.doctor.id = :doctorId and s.doctor.verified = true
+            where s.doctor.id = :doctorId and s.doctor.verified = true and s.doctor.user.enabled = true
               and s.slotDate = :date and s.startTime > :now
               and not exists (select a.id from AppointmentEntity a where a.slot = s and a.status <> CANCELLED)
             order by s.startTime""")

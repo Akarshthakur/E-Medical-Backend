@@ -77,10 +77,13 @@ in a deployed environment. Configure secrets through the deployment platform.
 
 The full list, with the role each one needs, is in
 `src/test/java/com/emedical/AdminAndAccessTest.java`. A test fails if an API is
-missing from that list or lets in the wrong role. Not in the frontend yet:
+missing from that list or lets in the wrong role. More than the first version of the frontend used:
 
 - `GET /api/v1/prescriptions/{id}/pdf`: prescription as a PDF. Hindi text cannot be
   drawn, so it answers 422 and the user should use the print button.
+- `POST /api/v1/account/password`: change your own password. Other logins of the account end.
+- `PATCH /api/v1/admin/users/{id}/enabled`: disable or enable a staff or doctor account.
+  It works at once: every request checks the account in the database.
 - `GET /api/v1/admin/staff` and `POST /api/v1/admin/staff`: list and create lab,
   pharmacist and admin accounts, for example
   `{"fullName":"Lab Desk","email":"lab@example.com","password":"...","role":"LAB"}`.

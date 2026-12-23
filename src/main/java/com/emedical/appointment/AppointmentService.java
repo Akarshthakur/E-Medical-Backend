@@ -52,7 +52,8 @@ public class AppointmentService {
             throw ApiException.badRequest("Choose a time first.");
         }
         DoctorSlotEntity slot = slots.findDetailed(slotId).orElseThrow(() -> ApiException.notFound("Slot"));
-        if (!slot.getStartTime().isAfter(time.now()) || !slot.getDoctor().isVerified()) {
+        if (!slot.getStartTime().isAfter(time.now()) || !slot.getDoctor().isVerified()
+                || !slot.getDoctor().getUser().isEnabled()) {
             throw ApiException.badRequest("This slot is not available. Choose another.");
         }
         String text = Checks.text(reason, 1000, "Write the reason for your visit.");

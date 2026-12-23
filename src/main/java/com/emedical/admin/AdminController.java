@@ -4,9 +4,11 @@ import com.emedical.admin.AdminService.AdminDoctorView;
 import com.emedical.admin.AdminService.Dashboard;
 import com.emedical.admin.AdminService.StaffRequest;
 import com.emedical.admin.AdminService.StaffView;
+import com.emedical.auth.AccountService;
 import com.emedical.auth.UserIdentity;
 import com.emedical.user.DepartmentController.DepartmentDto;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -27,10 +29,15 @@ public class AdminController {
     public record DepartmentRequest(String name) {
     }
 
-    private final AdminService service;
+    public record EnabledRequest(Boolean enabled) {
+    }
 
-    public AdminController(AdminService service) {
+    private final AdminService service;
+    private final AccountService accounts;
+
+    public AdminController(AdminService service, AccountService accounts) {
         this.service = service;
+        this.accounts = accounts;
     }
 
     @GetMapping("/dashboard")
@@ -52,6 +59,14 @@ public class AdminController {
     @ResponseStatus(HttpStatus.CREATED)
     public DepartmentDto addDepartment(@RequestBody DepartmentRequest request) {
         return service.addDepartment(request.name());
+    }
+
+    /** For staff and doctors. The id is the user id, not the doctor id. */
+    @PatchMapping("/users/{id}/enabled")
+    public Map<String, Boolean> setEnabled(@AuthenticationPrincipal UserIdentity user, @PathVariable Long id,
+            @RequestBody EnabledRequest request) {
+        accounts.setEnabled(user, id, request.enabled());
+        return Map.of("enabled", request.enabled());
     }
 
     @GetMapping("/staff")
