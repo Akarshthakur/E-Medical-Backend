@@ -1,0 +1,440 @@
+# Made-up sentences that teach the symptom checker which department fits. No real patient wrote them.
+# A qualified doctor must review them before real use. A [name] must be the exact department name.
+# To teach it something new, add a line and restart the backend. Never copy a line from the test list.
+
+[General Medicine]
+fever for two days
+high fever and body pain
+mild fever with chills
+fever with cough and cold
+dry cough for one week
+cough with yellow phlegm
+common cold and runny nose with fever
+headache since morning
+bad headache and tired
+feeling weak all day
+weakness and no energy
+tired all the time
+body ache and fever
+stomach pain after eating
+stomach ache and loose motion
+loose motions since last night
+vomiting and nausea
+feeling sick and throwing up
+acidity and gas
+burning in stomach after spicy food
+constipation for many days
+not feeling hungry
+losing weight without trying
+sugar level is high
+diabetes check up
+feeling thirsty and urinating a lot
+burning when passing urine
+viral infection and fever
+i think i have dengue or malaria
+yellow eyes and dark urine jaundice
+food poisoning
+general check up
+bukhar hai do din se
+tez bukhar aur badan dard
+khansi aur bukhar
+sardi khansi jukam
+sir dard ho raha hai
+pet dard aur ulti
+pet mein gas aur jalan
+dast lag gaye hain
+kamzori lag rahi hai
+thakan rehti hai
+bhook nahi lagti
+sugar badh gayi hai
+peshab mein jalan
+मुझे दो दिन से बुखार है
+तेज बुखार और बदन दर्द
+खांसी और जुकाम
+सिर दर्द हो रहा है
+पेट दर्द और उल्टी
+दस्त लग गए हैं
+पेट में गैस और जलन
+कमजोरी महसूस हो रही है
+भूख नहीं लगती
+थकान रहती है
+पेशाब में जलन
+
+[Heart (Cardiology)]
+palpitations
+heart beating very fast
+my heart is racing
+irregular heartbeat
+heart skips a beat
+fast heartbeat when resting
+high blood pressure
+bp is high
+my bp is not in control
+low blood pressure and dizzy
+chest pain
+chest pain since morning
+chest pain for two days
+pain in chest when i walk
+chest feels tight when climbing stairs
+heaviness in the chest
+pressure on chest
+chest pain going to left arm
+swelling in both feet and out of breath
+i get breathless when i climb stairs
+high cholesterol
+heart check up
+old heart patient needs follow up
+had a heart operation before
+ecg was not normal
+fainted while exercising
+family history of heart disease
+my pulse is very high
+dil ki dhadkan tez hai
+dil zor se dhadakta hai
+dil ghabrata hai
+ghabrahat aur tez dhadkan
+bp high rehta hai
+bp badh gaya hai
+seene mein bhaaripan
+seedhi chadhne par saans phoolti hai
+seene mein dard
+subah se seene mein dard
+chhati mein dard
+seene mein dabav lagta hai
+cholesterol badh gaya hai
+दिल की धड़कन तेज है
+दिल जोर से धड़कता है
+घबराहट और तेज धड़कन
+ब्लड प्रेशर ज्यादा है
+बीपी बढ़ गया है
+सीने में भारीपन
+सीढ़ी चढ़ने पर सांस फूलती है
+सीने में दर्द
+सुबह से सीने में दर्द
+छाती में दर्द
+सीने में दबाव
+दिल की जांच करानी है
+कोलेस्ट्रॉल बढ़ा हुआ है
+
+[Skin (Dermatology)]
+red rash on arms
+itchy skin
+itching all over the body
+rash and itching after new soap
+pimples on my face
+acne on face and back
+dry skin peeling
+white patches on skin
+dark spots on face
+ringworm on my leg
+fungal infection between toes
+skin allergy with red bumps
+hives on body
+hair fall
+losing a lot of hair
+dandruff in hair
+mole is getting bigger
+eczema on hands
+psoriasis patches
+boils on skin
+skin burns in the sun
+warts on finger
+cracked heels
+nail infection
+blisters on skin
+insect bite is red and itchy
+khujli ho rahi hai
+poore sharir mein khujli
+chehre par daane
+muhase nikal rahe hain
+twacha par lal nishan
+daad ho gaya hai
+baal jhad rahe hain
+safed daag
+skin par allergy
+rusi bahut hai
+खुजली हो रही है
+पूरे शरीर में खुजली
+चेहरे पर दाने
+मुंहासे निकल रहे हैं
+त्वचा पर लाल निशान
+दाद हो गया है
+बाल झड़ रहे हैं
+सफेद दाग
+त्वचा सूखी है
+फोड़े हो गए हैं
+
+[Bones and joints (Orthopaedics)]
+knee pain
+pain in both knees when i walk
+back pain
+lower back pain after lifting weight
+neck pain and stiff neck
+shoulder pain cannot lift my arm
+joint pain in the morning
+joints are swollen
+twisted my ankle
+ankle is swollen after a fall
+fell down and my wrist hurts
+broken bone in hand
+fracture in leg
+hip pain
+elbow pain
+heel pain when i stand
+stiff joints
+arthritis
+sprain in foot
+slipped disc
+pain from back going down the leg
+muscle pain after sports
+bone pain
+finger is bent after injury
+cannot bend my knee
+ghutne mein dard
+ghutno mein dard chalne par
+kamar dard
+kamar mein dard hai
+gardan mein dard
+kandhe mein dard
+jodon mein dard
+haddi toot gayi
+pair mein moch aa gayi
+edi mein dard
+gir gaya haath mein dard hai
+घुटने में दर्द
+घुटनों में दर्द चलने पर
+कमर दर्द
+गर्दन में दर्द
+कंधे में दर्द
+जोड़ों में दर्द और सूजन
+हड्डी टूट गई
+पैर में मोच आ गई
+एड़ी में दर्द
+पीठ में दर्द
+
+[Children (Paediatrics)]
+my child has fever
+my baby is crying all night
+my baby has loose motions
+my son is not eating
+my daughter has a cough
+my child has a cold
+baby is vomiting milk
+newborn has yellow skin
+vaccination for my baby
+my kid needs vaccine
+my child is not gaining weight
+my 3 year old has a rash
+my son has stomach pain
+my daughter has ear pain
+baby is not drinking milk
+infant has a blocked nose
+child wets the bed
+my toddler has fever
+child is not growing well
+my little boy has cough and fever
+my little girl is weak
+baby is not speaking yet
+teething baby with fever
+worms in child stomach
+kids check up
+bacche ko bukhar hai
+mere bete ko khansi hai
+meri beti ko ulti ho rahi hai
+baccha khana nahi kha raha
+baccha doodh nahi pee raha
+bacche ka teeka lagwana hai
+baby ko dast ho rahe hain
+bacche ka vajan nahi badh raha
+chote bacche ko sardi hai
+baccha raat bhar rota hai
+बच्चे को बुखार है
+मेरे बेटे को खांसी है
+मेरी बेटी को उल्टी हो रही है
+बच्चा खाना नहीं खा रहा
+बच्चा दूध नहीं पी रहा
+बच्चे का टीका लगवाना है
+बच्चे को दस्त हो रहे हैं
+बच्चे का वजन नहीं बढ़ रहा
+छोटे बच्चे को सर्दी है
+बच्चा रात भर रोता है
+नवजात शिशु पीला है
+
+[Ear, nose and throat (ENT)]
+ear pain
+my ear hurts
+ear is blocked
+water coming from ear
+cannot hear properly
+hearing is low in one ear
+ringing sound in ears
+wax in ear
+sore throat
+throat pain when swallowing
+throat is swollen
+tonsils are swollen
+voice is hoarse
+lost my voice
+something stuck in throat
+blocked nose
+nose is blocked at night
+nose bleeding
+sinus pain in the face
+sinus infection
+sneezing a lot in the morning
+cannot smell anything
+snoring loudly
+room spins and ringing ears
+itching in throat
+kaan mein dard
+kaan se paani aa raha hai
+kam sunai deta hai
+kaan band hai
+gale mein dard
+gala kharab hai
+gale mein kharash
+naak band hai
+naak se khoon aa raha hai
+awaaz baith gayi hai
+chheenk bahut aati hai
+कान में दर्द
+कान से पानी आ रहा है
+कम सुनाई देता है
+गले में दर्द
+गला खराब है
+गले में खराश
+नाक बंद है
+नाक से खून आ रहा है
+आवाज बैठ गई है
+छींक बहुत आती है
+
+[Eye (Ophthalmology)]
+blurred vision
+cannot see clearly
+eyes are red
+red and itchy eyes
+eye pain
+watery eyes
+eyes are burning
+dry eyes from computer
+vision is getting weak
+cannot see far things
+cannot read small letters
+need new glasses
+eye check up
+cataract
+something went into my eye
+swelling on eyelid
+stye on my eye
+sticky discharge from eye
+seeing double
+black spots floating in my sight
+light hurts my eyes
+pink eye infection
+cannot see well at night
+glasses number changed
+eyes get tired when reading
+aankh mein dard
+aankhen lal hain
+aankhon mein jalan
+aankh se paani aa raha hai
+dhundhla dikhta hai
+saaf nahi dikhta
+door ka nahi dikhta
+chashma banwana hai
+aankh mein kuch chala gaya
+motiyabind hai
+raat ko kam dikhta hai
+आंख में दर्द
+आंखें लाल हैं
+आंखों में जलन
+आंख से पानी आ रहा है
+धुंधला दिखता है
+साफ नहीं दिखता
+दूर का नहीं दिखता
+चश्मा बनवाना है
+मोतियाबिंद है
+आंख में सूजन
+
+[Women's health (Gynaecology)]
+irregular periods
+missed my period
+period is late
+heavy bleeding during periods
+period pain
+painful cramps during period
+i am pregnant
+pregnancy check up
+pregnancy test is positive
+morning sickness in pregnancy
+trying to have a baby
+cannot get pregnant
+white discharge
+vaginal itching
+pcos problem
+pcod and weight gain
+lump in breast
+breast pain
+bleeding between periods
+menopause and hot flushes
+birth control advice
+pain in lower belly before periods
+ultrasound for pregnancy
+bleeding after menopause
+uterus fibroid
+period nahi aaya
+periods time par nahi aate
+mahine mein bahut khoon aata hai
+periods mein bahut dard
+main garbhvati hoon
+pregnancy ki jaanch
+safed paani aata hai
+mahwari mein dard
+baccha nahi ho raha garbh nahi thehrta
+stan mein gaanth
+माहवारी समय पर नहीं आती
+माहवारी में दर्द
+पीरियड नहीं आया
+पीरियड में बहुत खून आता है
+मैं गर्भवती हूं
+गर्भावस्था की जांच
+सफेद पानी आता है
+गर्भ नहीं ठहरता
+स्तन में गांठ
+पीसीओडी की समस्या
+
+[Not a symptom]
+hello
+good morning
+how are you
+i want to book a visit
+what time does the hospital open
+where is the hospital
+how do i pay
+i forgot my password
+thank you
+i need my report
+which doctor is best
+can i change my appointment
+what is the phone number
+testing this page
+i am fine
+nothing is wrong
+is parking free
+download my prescription
+who are you
+tell me a joke
+weather today
+cricket score
+namaste
+aap kaise hain
+doctor kab milenge
+hospital kahan hai
+report chahiye
+mujhe kuch nahi hua
+नमस्ते
+आप कैसे हैं
+अस्पताल कहां है
+डॉक्टर कब मिलेंगे
+रिपोर्ट चाहिए
+धन्यवाद

@@ -53,6 +53,9 @@ emedical:
   # Off: no bills are made and patients see no prices
   payment:
     enabled: ${PAYMENT_ENABLED:false}
+  # ml: the machine learning model together with the word rules. rules: the word rules alone
+  symptoms:
+    matcher: ${SYMPTOM_MATCHER:ml}
   storage:
     dir: ${UPLOAD_DIR:uploads}
   reminders:

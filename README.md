@@ -67,6 +67,7 @@ The frontend can connect using its existing `.env.example` values with
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated frontend origins |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | none | First admin account, created at startup if it does not exist |
 | `PAYMENT_ENABLED` | `false` | Off: no bills are made and patients see no prices |
+| `SYMPTOM_MATCHER` | `ml` | `ml`: machine learning model and word rules together. `rules`: word rules alone |
 | `UPLOAD_DIR` | `uploads` | Folder for reports. Keep it outside any public folder |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` | none | Mail server for reminders. Without `MAIL_HOST` reminders wait and are not sent |
 
@@ -96,12 +97,25 @@ missing from that list or lets in the wrong role. More than the first version of
 
 Errors use `{ "code": "...", "message": "...", "details": null }`.
 
+## Symptom checker
+
+A small model (logistic regression, written in plain Java) learns from the made-up sentences in
+`src/main/resources/symptoms/examples.txt` every time the backend starts. It takes less than a second.
+Nothing a patient writes is saved, used for learning or sent to another company.
+
+- The model only ranks departments. Emergency warnings come from the fixed words in `symptom_rules`.
+- If the model is not sure, the patient sees General Medicine and "We could not match your words".
+- To teach it something, add lines to `examples.txt` and restart.
+- `src/test/resources/symptoms/test-list.txt` has 97 symptom sentences the model never sees. On these the first
+  suggestion is right for 81% (rules alone: 43%) and the right department is in the list for 92%.
+  The same person wrote both lists, so expect a lower score with real patients.
+
 ## Good to know
 
 - Medicine and blood stock start at 0. The pharmacist and the admin enter the real numbers.
-- Vital limits and symptom words are examples. A qualified doctor must review them before real use.
+- Vital limits, symptom words and the sentences in `src/main/resources/symptoms/examples.txt` are examples.
+  A qualified doctor must review them before real use.
 - The `demo` profile creates accounts with a public password. Never use it on a real server.
 - Back up the database AND the upload folder every day, for example with Windows Task Scheduler:
   `pg_dump -U emedical -F c -f medora.dump emedical`
 - Beds start empty too. The admin adds the real wards and beds.
-- Not built: the machine learning symptom checker (FR-18), a "Could".

@@ -3,7 +3,7 @@ package com.emedical.smart;
 import com.emedical.user.DepartmentController.DepartmentDto;
 import java.util.List;
 
-/** Strategy pattern: a machine learning matcher can replace the rules without changing other code. */
+/** Strategy pattern: MlMatcher or RuleBasedMatcher, without changing other code. */
 public interface SymptomMatcher {
 
     /** Departments only. It never names a disease. */

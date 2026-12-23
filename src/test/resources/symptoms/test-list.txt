@@ -1,0 +1,126 @@
+# Sentences the model never sees while learning. Do not copy them into examples.txt: the score would mean nothing.
+
+[General Medicine]
+I have had a temperature since yesterday
+shivering and feverish
+coughing a lot at night
+my head is hurting badly
+upset stomach and diarrhoea
+I vomited three times today
+always tired and sleepy
+bloated belly and acidity problem
+mujhe bukhaar aa raha hai
+pet kharab hai
+kal se ulti ho rahi hai
+मेरा सिर बहुत दर्द कर रहा है
+कल से उल्टी और दस्त
+शरीर में बहुत कमजोरी है
+
+[Heart (Cardiology)]
+my heartbeat is not regular
+heart pounding at night
+blood pressure reading was 160
+chest tightness while running
+I am on medicine for my heart
+bp ki dawai chal rahi hai
+dhadkan bahut tez ho jati hai
+seene par bojh sa lagta hai
+मेरा बीपी हाई रहता है
+धड़कन कभी तेज कभी धीमी
+दिल में घबराहट होती है
+
+[Skin (Dermatology)]
+my skin is very itchy at night
+red spots on my legs
+pimple problem since college
+hair is falling out
+rashes under my arms
+round itchy patch on my stomach
+haath par khujli aur lal daane
+baal bahut gir rahe hain
+face par pimples
+शरीर पर लाल दाने और खुजली
+त्वचा पर सफेद धब्बे
+सिर में रूसी
+
+[Bones and joints (Orthopaedics)]
+my knees hurt on stairs
+backache from sitting all day
+I fell and cannot move my wrist
+stiffness in my shoulder
+sprained ankle playing football
+my hip joint is painful
+ghutna sooj gaya hai
+peeth mein bahut dard
+kandha nahi uthta
+घुटना सूज गया है
+कमर में बहुत दर्द रहता है
+हाथ की हड्डी में चोट
+
+[Children (Paediatrics)]
+my baby has a high temperature
+my son keeps coughing
+2 year old child vomiting
+our newborn will not feed
+my daughter refuses food
+vaccine date for infant
+mere bacche ko tez bukhar hai
+beti ko dast lage hain
+bete ko khujli ho rahi hai
+मेरे बच्चे को तेज बुखार है
+बेटा कुछ नहीं खाता
+बेबी को सर्दी खांसी
+
+[Ear, nose and throat (ENT)]
+pain inside my left ear
+I can't hear well
+it hurts to swallow
+stuffy nose for a week
+my nose bleeds often
+hoarse voice since Monday
+kaan mein awaaz aati hai
+gale mein sujan
+naak behti rehti hai
+कान बंद हो गया है
+गले में सूजन और दर्द
+नाक से पानी आता है
+
+[Eye (Ophthalmology)]
+everything looks blurry
+my eyes itch and water
+eyesight is getting worse
+red eye since morning
+I can't read the newspaper without holding it far
+eyelid is swollen
+aankhon se saaf nahi dikh raha
+aankh laal ho gayi hai
+chashme ka number badhana hai
+आंख में खुजली और पानी
+मुझे धुंधला दिखाई देता है
+पास का पढ़ने में दिक्कत
+
+[Women's health (Gynaecology)]
+my periods are not regular
+I might be pregnant
+too much bleeding in my monthly cycle
+cramps every month
+we are trying for a baby for two years
+I have PCOS
+mahina ruk gaya hai
+pregnancy mein ulti
+period bahut late hai
+मासिक धर्म नहीं आ रहा
+गर्भावस्था में चेकअप
+पीरियड में पेट दर्द
+
+[Not a symptom]
+hi there
+how can I cancel my booking
+what are the visiting hours
+is the canteen open
+login is not working
+I need a receipt
+kya aaj hospital khula hai
+mera naam Rahul hai
+कितना पैसा लगेगा
+शुक्रिया

@@ -24,9 +24,25 @@ public class RuleBasedMatcher implements SymptomMatcher {
         this.departments = departments;
     }
 
+    /** What the rules found: is it an emergency, did any rule match, and the points of each department. */
+    record Found(boolean emergency, boolean any, Map<DepartmentDto, Integer> points) {
+    }
+
     @Override
     @Transactional(readOnly = true)
     public Suggestion suggest(String input) {
+        Found found = find(input);
+        // 4. keep the best three
+        List<DepartmentDto> best = found.points().entrySet().stream()
+                .sorted(Map.Entry.<DepartmentDto, Integer>comparingByValue(Comparator.reverseOrder()))
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .toList();
+        // 5. nothing matched: General Medicine
+        return new Suggestion(found.emergency(), found.any(), best.isEmpty() ? startHere() : best);
+    }
+
+    Found find(String input) {
         // 1. small letters, no punctuation
         String text = " " + normal(input) + " ";
         List<SymptomRuleEntity> found = rules.findAllWithDepartment().stream()
@@ -35,29 +51,22 @@ public class RuleBasedMatcher implements SymptomMatcher {
         // 2. an emergency always comes first
         boolean emergency = found.stream().anyMatch(SymptomRuleEntity::isEmergency);
         // 3. add points for each department
-        Map<Long, Integer> points = new LinkedHashMap<>();
-        Map<Long, DepartmentEntity> byId = new LinkedHashMap<>();
+        Map<DepartmentDto, Integer> points = new LinkedHashMap<>();
         for (SymptomRuleEntity rule : found) {
             if (!rule.isEmergency() && rule.getDepartment() != null) {
-                points.merge(rule.getDepartment().getId(), rule.getWeight(), Integer::sum);
-                byId.put(rule.getDepartment().getId(), rule.getDepartment());
+                points.merge(dto(rule.getDepartment()), rule.getWeight(), Integer::sum);
             }
         }
-        // 4. keep the best three
-        List<DepartmentDto> best = points.entrySet().stream()
-                .sorted(Map.Entry.<Long, Integer>comparingByValue(Comparator.reverseOrder()))
-                .limit(3)
-                .map(entry -> dto(byId.get(entry.getKey())))
-                .toList();
-        // 5. nothing matched: General Medicine
-        if (best.isEmpty()) {
-            List<DepartmentEntity> all = departments.findAll(Sort.by("id"));
-            best = all.stream().filter(department -> department.getName().equals("General Medicine")).findFirst()
-                    .or(() -> all.stream().findFirst())
-                    .map(department -> List.of(dto(department)))
-                    .orElse(List.of());
-        }
-        return new Suggestion(emergency, !found.isEmpty(), best);
+        return new Found(emergency, !found.isEmpty(), points);
+    }
+
+    /** General Medicine, the place to start when nothing matched. */
+    List<DepartmentDto> startHere() {
+        List<DepartmentEntity> all = departments.findAll(Sort.by("id"));
+        return all.stream().filter(department -> department.getName().equals("General Medicine")).findFirst()
+                .or(() -> all.stream().findFirst())
+                .map(department -> List.of(dto(department)))
+                .orElse(List.of());
     }
 
     /** Letters (\p{L}), Hindi vowel signs (\p{M}) and numbers stay. Everything else becomes one space. */
@@ -72,7 +81,7 @@ public class RuleBasedMatcher implements SymptomMatcher {
                 || text.contains(" " + word + "es ");
     }
 
-    private static DepartmentDto dto(DepartmentEntity department) {
+    static DepartmentDto dto(DepartmentEntity department) {
         return new DepartmentDto(department.getId(), department.getName());
     }
 }
