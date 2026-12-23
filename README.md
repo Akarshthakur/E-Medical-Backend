@@ -58,6 +58,9 @@ The frontend can connect using its existing `.env.example` values with
 
 ### Configuration
 
+Set these as environment variables, or copy `.env.example` to `.env` and fill it in. Git ignores `.env`.
+An environment variable wins over the file.
+
 | Variable | Default | Description |
 | --- | --- | --- |
 | `DB_URL` | `jdbc:postgresql://localhost:5432/emedical` | PostgreSQL JDBC URL |
@@ -70,6 +73,7 @@ The frontend can connect using its existing `.env.example` values with
 | `SYMPTOM_MATCHER` | `ml` | `ml`: machine learning model and word rules together. `rules`: word rules alone |
 | `UPLOAD_DIR` | `uploads` | Folder for reports. Keep it outside any public folder |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` | none | Mail server for reminders. Without `MAIL_HOST` reminders wait and are not sent |
+| `MAIL_REDIRECT_TO` | none | For testing: every reminder goes to this address. The quick start sends nothing without it |
 
 Do not use the documented local database credentials or a development JWT secret
 in a deployed environment. Configure secrets through the deployment platform.
@@ -80,8 +84,8 @@ The full list, with the role each one needs, is in
 `src/test/java/com/emedical/AdminAndAccessTest.java`. A test fails if an API is
 missing from that list or lets in the wrong role. More than the first version of the frontend used:
 
-- `GET /api/v1/prescriptions/{id}/pdf`: prescription as a PDF. Hindi text cannot be
-  drawn, so it answers 422 and the user should use the print button.
+- `GET /api/v1/prescriptions/{id}/pdf`: prescription as a PDF, for the Download PDF button. Hindi text
+  cannot be drawn, so it answers 422 and the user should use the print button.
 - `POST /api/v1/account/password`: change your own password. Other logins of the account end.
 - `PATCH /api/v1/admin/users/{id}/enabled`: disable or enable a staff or doctor account.
   It works at once: every request checks the account in the database.
@@ -110,12 +114,46 @@ Nothing a patient writes is saved, used for learning or sent to another company.
   suggestion is right for 81% (rules alone: 43%) and the right department is in the list for 92%.
   The same person wrote both lists, so expect a lower score with real patients.
 
+## Email reminders
+
+Patients get an email 24 hours before a visit, if they booked earlier than that. To turn it on, copy
+`.env.example` to `.env`, fill in the `MAIL_` lines and restart. The file explains how to get a Gmail
+app password. To try it with the quick start, also set `MAIL_REDIRECT_TO` to your own address and book
+a visit a little more than 24 hours ahead. The backend checks for due reminders every 5 minutes.
+
+## Daily backup
+
+`scripts/backup.ps1` saves the database and the uploaded files in `backups`, and deletes backups older
+than 14 days. It needs `pg_dump`, which comes with PostgreSQL, and reads the same settings as the backend.
+It is for your own PostgreSQL, not for the made-up data of the quick start.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\backup.ps1 -BackupDir D:\medora-backups
+```
+
+To run it every night at 2:00, put the settings in `.env` and run this once in the backend folder:
+
+```powershell
+$run = New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$PWD\scripts\backup.ps1`" -BackupDir D:\medora-backups"
+$when = New-ScheduledTaskTrigger -Daily -At 2am
+$late = New-ScheduledTaskSettingsSet -StartWhenAvailable
+Register-ScheduledTask -TaskName "Medora backup" -Action $run -Trigger $when -Settings $late
+```
+
+Windows runs it only while you are logged in, and after a missed night as soon as it can. The backups hold
+patient data: keep them private, and keep a copy on another disk.
+
+To restore, stop the backend, make a new empty database, then unzip the uploads into `UPLOAD_DIR`:
+
+```powershell
+createdb -U postgres -O emedical emedical_restored
+pg_restore -U emedical -d emedical_restored --no-owner --exit-on-error medora-DATE.dump
+```
+
 ## Good to know
 
 - Medicine and blood stock start at 0. The pharmacist and the admin enter the real numbers.
 - Vital limits, symptom words and the sentences in `src/main/resources/symptoms/examples.txt` are examples.
   A qualified doctor must review them before real use.
 - The `demo` profile creates accounts with a public password. Never use it on a real server.
-- Back up the database AND the upload folder every day, for example with Windows Task Scheduler:
-  `pg_dump -U emedical -F c -f medora.dump emedical`
 - Beds start empty too. The admin adds the real wards and beds.

@@ -61,3 +61,13 @@ emedical:
   reminders:
     interval: PT5M
     from: ${MAIL_FROM:no-reply@localhost}
+    # For testing: every reminder goes to this address and not to the patient
+    redirect-to: ${MAIL_REDIRECT_TO:}
+
+---
+# Settings can also be in a .env file in the project folder. Tests never read it.
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: "optional:file:.env[.properties]"
