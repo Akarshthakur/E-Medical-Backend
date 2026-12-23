@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:emedical-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+emedical:
+  jwt:
+    secret: test-only-signing-secret-that-is-long-enough
