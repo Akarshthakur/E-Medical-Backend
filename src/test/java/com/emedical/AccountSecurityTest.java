@@ -83,6 +83,34 @@ class AccountSecurityTest extends IntegrationTest {
     }
 
     @Test
+    void adminResetsAForgottenPassword() throws Exception {
+        Account admin = staff(Role.ADMIN);
+        Account doctor = doctor();
+        String path = "/admin/users/" + doctor.id() + "/password";
+        call(admin, "POST", path, "{\"password\":\"short\"}", 400);
+        call(admin, "POST", path, "{}", 400);
+        call(admin, "POST", path, "{\"password\":\"given-by-admin\"}", 204);
+        call(doctor, "GET", "/doctors/me", null, 401);
+        logIn(doctor, "secure-pass", 401);
+        logIn(doctor, "given-by-admin", 200);
+
+        String body = "{\"password\":\"given-by-admin\"}";
+        assertEquals("OWN_ACCOUNT", call(admin, "POST", "/admin/users/" + admin.id() + "/password", body, 409)
+                .path("code").asText());
+        Account patient = patient();
+        call(admin, "POST", "/admin/users/" + patient.id() + "/password", body, 400);
+        logIn(patient, "secure-pass", 200);
+        call(admin, "POST", "/admin/users/999999/password", body, 404);
+
+        // A new password does not bring a disabled account back
+        enable(admin, doctor, false, 200);
+        call(admin, "POST", path, "{\"password\":\"another-pass\"}", 204);
+        logIn(doctor, "another-pass", 401);
+        enable(admin, doctor, true, 200);
+        logIn(doctor, "another-pass", 200);
+    }
+
+    @Test
     void someoneCanAlwaysManageTheSystem() throws Exception {
         Account one = staff(Role.ADMIN);
         Account two = staff(Role.ADMIN);

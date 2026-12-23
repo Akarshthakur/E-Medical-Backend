@@ -10,7 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Changes to an existing login. Both changes end the account's earlier logins. */
+/** Changes to an existing login. Every change ends the account's earlier logins. */
 @Service
 public class AccountService {
 
@@ -50,8 +50,26 @@ public class AccountService {
         if (enabled == null) {
             throw ApiException.badRequest("Choose enabled or disabled.");
         }
+        UserEntity user = lockManaged(admin, id, "You cannot disable your own account.");
+        if (user.isEnabled() != enabled) {
+            user.setEnabled(enabled);
+            audit.log(admin, enabled ? "ENABLE" : "DISABLE", "users", id);
+        }
+    }
+
+    /** For staff and doctors who forgot their password. A disabled account stays disabled. */
+    @Transactional
+    public void resetPassword(UserIdentity admin, Long id, String newPassword) {
+        Checks.password(newPassword);
+        UserEntity user = lockManaged(admin, id, "Use the change password page for your own account.");
+        user.changePassword(passwordEncoder.encode(newPassword));
+        audit.log(admin, "RESET_PASSWORD", "users", id);
+    }
+
+    /** Locks the staff or doctor account that an admin wants to change. */
+    private UserEntity lockManaged(UserIdentity admin, Long id, String ownAccountMessage) {
         if (admin.userId().equals(id)) {
-            throw ApiException.conflict("OWN_ACCOUNT", "You cannot disable your own account.");
+            throw ApiException.conflict("OWN_ACCOUNT", ownAccountMessage);
         }
         // Two admins who disable each other at the same moment must not both succeed
         boolean stillAdmin = users.lockAdmins().stream()
@@ -61,11 +79,8 @@ public class AccountService {
         }
         UserEntity user = users.lockById(id).orElseThrow(() -> ApiException.notFound("User"));
         if (user.getRole() == Role.PATIENT) {
-            throw ApiException.badRequest("Only staff and doctor accounts can be disabled.");
+            throw ApiException.badRequest("Admins can change only staff and doctor accounts.");
         }
-        if (user.isEnabled() != enabled) {
-            user.setEnabled(enabled);
-            audit.log(admin, enabled ? "ENABLE" : "DISABLE", "users", id);
-        }
+        return user;
     }
 }

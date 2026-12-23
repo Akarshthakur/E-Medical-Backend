@@ -84,6 +84,8 @@ missing from that list or lets in the wrong role. More than the first version of
 - `POST /api/v1/account/password`: change your own password. Other logins of the account end.
 - `PATCH /api/v1/admin/users/{id}/enabled`: disable or enable a staff or doctor account.
   It works at once: every request checks the account in the database.
+- `POST /api/v1/admin/users/{id}/password`: set a new password for a staff member or doctor
+  who forgot theirs.
 - `GET /api/v1/admin/staff` and `POST /api/v1/admin/staff`: list and create lab,
   pharmacist and admin accounts, for example
   `{"fullName":"Lab Desk","email":"lab@example.com","password":"...","role":"LAB"}`.

@@ -32,6 +32,9 @@ public class AdminController {
     public record EnabledRequest(Boolean enabled) {
     }
 
+    public record ResetRequest(String password) {
+    }
+
     private final AdminService service;
     private final AccountService accounts;
 
@@ -67,6 +70,13 @@ public class AdminController {
             @RequestBody EnabledRequest request) {
         accounts.setEnabled(user, id, request.enabled());
         return Map.of("enabled", request.enabled());
+    }
+
+    @PostMapping("/users/{id}/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void resetPassword(@AuthenticationPrincipal UserIdentity user, @PathVariable Long id,
+            @RequestBody ResetRequest request) {
+        accounts.resetPassword(user, id, request.password());
     }
 
     @GetMapping("/staff")

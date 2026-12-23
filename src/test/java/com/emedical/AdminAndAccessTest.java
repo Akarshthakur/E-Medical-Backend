@@ -67,6 +67,7 @@ class AdminAndAccessTest extends IntegrationTest {
             PATCH /admin/blood-stock/{group} ADMIN
             POST /account/password PATIENT,DOCTOR,LAB,PHARMACIST,ADMIN
             PATCH /admin/users/{id}/enabled ADMIN
+            POST /admin/users/{id}/password ADMIN
             GET /admin/staff ADMIN
             POST /admin/staff ADMIN
             """;
